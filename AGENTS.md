@@ -154,7 +154,7 @@ There is no test framework. Verify changes by sourcing configs or restarting the
 - **Package manager**: Homebrew (macOS)
 - **Shell**: Zsh (with Powerlevel10k, autosuggestions, syntax highlighting)
 - **Editor**: Neovim with lazy.nvim plugin manager
-- **LSP servers**: TypeScript (typescript-tools.nvim), Go (gopls), Lua (lua_ls), Tailwind CSS, Svelte, ESLint, SQL, Bash
+- **LSP servers**: TypeScript (TypeScript 7's own `tsc --lsp` in projects that have TypeScript 7, typescript-tools.nvim otherwise), Go (gopls), Lua (lua_ls), Tailwind CSS, Svelte, ESLint, SQL, Bash
 - **Formatters**: StyLua (Lua), shfmt (Bash), prettier + eslint_d (JS/TS), gofmt (Go), sqlfluff (SQL)
 - **Color theme**: Tokyo Night (Neovim), Catppuccin (tmux)
 - **Terminal**: WezTerm

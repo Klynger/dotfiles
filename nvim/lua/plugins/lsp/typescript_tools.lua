@@ -2,6 +2,13 @@ local M = {}
 
 M.setup = function()
   require('typescript-tools').setup({
+    -- TypeScript 7 projects use its own server instead (see tsc.lua)
+    root_dir = function(bufnr, on_dir)
+      if require('plugins.lsp.tsc').typescript_7_bin(bufnr) then
+        return
+      end
+      on_dir(require('typescript-tools.utils').get_root_dir(bufnr))
+    end,
     settings = {
       separate_diagnostic_server = true,
       publish_diagnostic_on = 'insert_leave',

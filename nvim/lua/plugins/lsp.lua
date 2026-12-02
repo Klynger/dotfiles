@@ -97,6 +97,7 @@ return {
     require('mason').setup()
 
     local typescript_config = require('plugins.lsp.typescript_tools')
+    local tsc_config = require('plugins.lsp.tsc')
     local tailwindcss_config = require('plugins.lsp.tailwindcss')
     local css_ls_config = require('plugins.lsp.css_ls')
     local lua_ls_config = require('plugins.lsp.lua_ls')
@@ -104,6 +105,7 @@ return {
     local sql_ls_config = require('plugins.lsp.sql_ls')
 
     typescript_config.setup()
+    tsc_config.setup()
     tailwindcss_config.setup()
     css_ls_config.setup()
     lua_ls_config.setup()
