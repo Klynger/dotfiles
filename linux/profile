@@ -1,5 +1,7 @@
-# Sourced by the uwsm/Hyprland session, not by zsh, so only session-wide
-# environment belongs here. Interactive shell config lives in zsh/.zshrc.
+# Linked as both ~/.profile and ~/.config/uwsm/env. uwsm stopped sourcing
+# ~/.profile at some point, so the env file link is what actually reaches the
+# session now. Only session-wide environment belongs here. Interactive shell
+# config lives in zsh/.zshrc.
 export EDITOR='nvim'
 export VISUAL=$EDITOR
 export PATH="$HOME/.local/bin:$PATH"
