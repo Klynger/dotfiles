@@ -100,14 +100,14 @@ return {
     end, { desc = '[/] Fuzzily search in current buffer' })
 
     vim.keymap.set('n', '<leader>bg', function()
-      local buf_dir = vim.fn.expand('%:p:h') or vim.loop.cwd()
+      local buf_dir = vim.fn.expand('%:p:h') or vim.uv.cwd()
       builtin.live_grep({
         cwd = buf_dir,
       })
     end, { desc = "Live grep from buffer's directory" })
 
     vim.keymap.set('n', '<leader>bf', function()
-      local buf_dir = vim.fn.expand('%:p:h') or vim.loop.cwd()
+      local buf_dir = vim.fn.expand('%:p:h') or vim.uv.cwd()
       builtin.find_files({
         cwd = buf_dir,
       })

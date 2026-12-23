@@ -8,7 +8,7 @@ M.setup = function()
       -- vscode-jsonrpc spreads positional params, hence the double array.
       client:notify('css/customDataChanged', {
         {
-          vim.uri_from_fname(vim.fn.stdpath('config') .. '/lsp-data/tailwind.css-data.json'),
+          vim.uri.from_fname(vim.fn.stdpath('config') .. '/lsp-data/tailwind.css-data.json'),
         },
       })
     end,
