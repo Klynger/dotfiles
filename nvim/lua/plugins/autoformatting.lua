@@ -3,6 +3,7 @@ local function js_formatter(bufnr)
     upward = true,
     path = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)),
     type = 'file',
+    follow = true,
   })
 
   if #oxfmt_config > 0 then

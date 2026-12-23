@@ -38,7 +38,7 @@ return {
     }
 
     local function has_config(names, dir)
-      return #vim.fs.find(names, { upward = true, type = 'file', path = dir }) > 0
+      return #vim.fs.find(names, { upward = true, type = 'file', path = dir, follow = true }) > 0
     end
 
     -- Pick JS/TS linters based on which config the project uses. A repo can use
@@ -67,6 +67,7 @@ return {
         local node_modules = vim.fs.find('node_modules', {
           upward = true,
           type = 'directory',
+          follow = true,
           path = start,
           limit = math.huge,
         })
