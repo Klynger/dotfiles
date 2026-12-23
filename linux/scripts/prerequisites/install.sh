@@ -22,7 +22,7 @@ PACMAN_PACKAGES=(
     brightnessctl ibus imagemagick libnotify gum glib2 xdg-utils
     gtk3 gtk4 desktop-file-utils
     noto-fonts ttf-nerd-fonts-symbols adwaita-fonts
-    mpv papers adw-gtk-theme impala bluetui
+    mpv papers adw-gtk-theme papirus-icon-theme impala bluetui
 )
 
 AUR_PACKAGES=(
