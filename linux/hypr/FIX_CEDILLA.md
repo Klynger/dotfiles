@@ -20,7 +20,7 @@ together make it produce `ç` everywhere:
 
 ```bash
 # Should print: <dead_acute> <c> : "ç" ccedilla
-xkbcli compile-compose --file ~/.XCompose | grep '<dead_acute> <c>'
+xkbcli compile-compose ~/.XCompose | grep '<dead_acute> <c>'
 
 # Should list ibus-ui-gtk3 with --enable-wayland-im
 pgrep -a ibus
