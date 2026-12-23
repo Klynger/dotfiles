@@ -13,8 +13,23 @@ together make it produce `ç` everywhere:
    composes dead keys with its own built-in table, so it only gets `ç` when an
    input method hands it the composed text. No Chrome flag is needed.
 
-3. **`GTK_IM_MODULE=cedilla`** and friends in `envs.lua` cover GTK3 and X11
-   apps.
+3. **`GTK_IM_MODULE=cedilla`** in `envs.lua` covers GTK3 apps.
+
+4. **`XMODIFIERS=@im=none`** in `envs.lua` covers plain X11 apps. It tells
+   Xlib to compose by itself, which makes it read `~/.XCompose`. Naming an
+   input method server that is not running (the old `@im=xim`) is worse than
+   leaving it unset: opening the input method fails and dead keys stop
+   composing altogether.
+
+## Steam games
+
+Steam launches every game with `LC_ALL=C`. In that locale Xlib has no dead
+key sequences, so `'` types a bare `´`. Override it per game, in the game's
+launch options:
+
+```
+LC_ALL=en_US.UTF-8 XMODIFIERS=@im=none %command%
+```
 
 ## Checking it
 
