@@ -42,6 +42,7 @@ External packages required by this configuration.
 | Package | Purpose |
 |---------|---------|
 | brightnessctl | Screen brightness |
+| ibus | Input method, makes ' + c produce ç in Wayland apps (hypr/FIX_CEDILLA.md) |
 | imagemagick (magick) | sddm background seeding (seed-theme.sh) |
 | notify-send (libnotify) | Desktop notifications |
 | curl | HTTP requests (webapp icon downloads) |
