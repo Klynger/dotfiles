@@ -18,14 +18,18 @@ LOCK_WALLPAPER_CONF="$HOME/.cache/hyprlock-wallpaper.conf"
 
 seed_theme() {
     # GTK palette: default to dark, toggle-theme-mode swaps it afterwards
-    if [ ! -e "$GTK3_DIR/colors.css" ]; then
-        cp "$GTK3_DIR/colors-dark.css" "$GTK3_DIR/colors.css"
-        info "Seeded the GTK3 colors"
-    fi
-    if [ ! -e "$GTK4_DIR/colors.css" ]; then
-        cp "$GTK3_DIR/colors-dark.css" "$GTK4_DIR/colors.css"
-        info "Seeded the GTK4 colors"
-    fi
+    local palette="$HOME/.config/current-theme/gtk-dark.css"
+    local dir
+    for dir in "$GTK3_DIR" "$GTK4_DIR"; do
+        if [ -e "$dir/colors.css" ]; then
+            continue
+        fi
+        if cp "$palette" "$dir/colors.css"; then
+            info "Seeded the GTK colors in $(basename "$dir")"
+        else
+            error "Could not seed the GTK colors in $(basename "$dir")"
+        fi
+    done
 
     mkdir -p "$WALLPAPER_DIR"
     local wallpaper
