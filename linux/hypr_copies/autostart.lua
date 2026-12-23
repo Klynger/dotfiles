@@ -13,6 +13,9 @@
 -- end)
 
 hl.on("hyprland.start", function()
+    -- Input method: composes ' + c into ç for Wayland apps (FIX_CEDILLA.md)
+    hl.exec_cmd("ibus start --type wayland")
+
     hl.exec_cmd("playerctld daemon")
     hl.exec_cmd("qs")
 

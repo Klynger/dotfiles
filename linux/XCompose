@@ -1,0 +1,5 @@
+include "%L"
+
+# Make ' + c produce cedilla instead of c with acute
+<dead_acute> <c> : "ç" U00E7
+<dead_acute> <C> : "Ç" U00C7

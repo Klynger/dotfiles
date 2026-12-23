@@ -19,7 +19,7 @@ PACMAN_PACKAGES=(
     wezterm thunar gvfs btop gnome-calculator
     tumbler ffmpegthumbnailer webp-pixbuf-loader
     playerctl wireplumber pavucontrol
-    brightnessctl imagemagick libnotify gum glib2 xdg-utils
+    brightnessctl ibus imagemagick libnotify gum glib2 xdg-utils
     gtk3 gtk4 desktop-file-utils
     noto-fonts ttf-nerd-fonts-symbols adwaita-fonts
     mpv papers adw-gtk-theme impala bluetui
