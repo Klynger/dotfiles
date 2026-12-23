@@ -182,6 +182,7 @@ run_assertions() {
     missing=$(ssh_vm '
         for f in ~/.zshrc ~/.config/nvim ~/.config/hypr ~/.config/quickshell \
             ~/.tmux.conf ~/.config/hypr/monitors.lua \
+            ~/.XCompose ~/.config/uwsm/env \
             ~/.config/gtk-3.0/colors.css ~/.config/gtk-4.0/colors.css \
             /usr/share/sddm/themes/glass/Main.qml; do
             [ -e "$f" ] || echo "$f"
@@ -196,6 +197,29 @@ run_assertions() {
         while IFS= read -r line; do
             flunk "$line"
         done <<<"$missing"
+    fi
+
+    # The launcher spawns apps with the session environment, not a shell's.
+    # Rebuild that from a bare PATH plus what uwsm sources, then resolve the
+    # command of every desktop entry and of every web app.
+    local unresolved
+    unresolved=$(ssh_vm 'env -i HOME="$HOME" PATH=/usr/local/sbin:/usr/local/bin:/usr/bin bash -s' 2>/dev/null <<'EOF'
+. ~/.config/uwsm/env
+{
+    sed -n 's/^Exec="\{0,1\}\([^" ]*\).*/\1/p' ~/.local/share/applications/*.desktop
+    awk -F'|' '!/^#/ && NF > 1 {
+        if ($4 == "") print "launch-webapp"
+        else { split($4, words, " "); print words[1] }
+    }' ~/dev/dotfiles/linux/webapps.conf
+} | sort -u | while IFS= read -r cmd; do
+    command -v "$cmd" >/dev/null || echo "launcher command not in the session PATH: $cmd"
+done
+EOF
+    )
+    if [ -n "$unresolved" ]; then
+        while IFS= read -r line; do
+            flunk "$line"
+        done <<<"$unresolved"
     fi
 }
 
