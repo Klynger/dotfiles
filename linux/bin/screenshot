@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# Takes a screenshot with hyprshot and sends a notification that can be
+# acted on: clicking it opens the image, its button opens the folder it was
+# saved in.
+#
+# Usage: screenshot <region|window|output>
+
+set -euo pipefail
+
+# hyprshot hands the saved file back to this script
+if [[ -f "${1:-}" ]]; then
+    file=$1
+
+    action=$(notify-send "Screenshot saved" "Copied to the clipboard" \
+        --app-name Screenshot --icon "$file" \
+        --action default=Open --action folder="Open folder" --wait) || true
+
+    case "$action" in
+    default) xdg-open "$file" ;;
+    folder) xdg-open "$(dirname "$file")" ;;
+    esac
+    exit 0
+fi
+
+exec hyprshot --mode "${1:-region}" --silent -- "$0"
