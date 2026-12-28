@@ -7,7 +7,7 @@ import qs.components
 import qs.services
 
 // One notification, shared by the popups and the center. Clicking the card
-// invokes the app's default action when it has one, otherwise dismisses.
+// opens it: the app's default action runs and its window comes forward.
 Rectangle {
     id: card
 
@@ -42,14 +42,7 @@ Rectangle {
     MouseArea {
         anchors.fill: parent
 
-        onClicked: {
-            const def = card.notif.actions.find(a => a.identifier === "default");
-            if (def)
-                def.invoke();
-            else
-                card.notif.dismiss();
-            Notifs.removePopup(card.notif);
-        }
+        onClicked: Notifs.open(card.notif)
     }
 
     ColumnLayout {
