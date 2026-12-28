@@ -36,6 +36,8 @@ External packages required by this configuration.
 | playerctl | Media player control (MPRIS) |
 | wireplumber (wpctl) | Audio control |
 | pavucontrol | Volume control GUI |
+| obs-studio | Screen, webcam and mic recording, live streaming |
+| obs-vkcapture | Direct game capture in OBS (`obs-gamecapture %command%` in the Steam launch options) |
 
 ## System Utilities
 

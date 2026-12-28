@@ -141,6 +141,14 @@ hl.window_rule({
     workspace = "5",
 })
 
+-- Workspace 6 (Recording)
+hl.window_rule({
+    name = "obs",
+    match = { class = "^(com\\.obsproject\\.Studio)$" },
+
+    workspace = "6",
+})
+
 hl.window_rule({
     name = "claude",
     match = {

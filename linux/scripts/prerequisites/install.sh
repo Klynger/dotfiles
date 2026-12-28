@@ -18,7 +18,7 @@ PACMAN_PACKAGES=(
     swww sddm quickshell
     wezterm thunar gvfs btop gnome-calculator
     tumbler ffmpegthumbnailer webp-pixbuf-loader
-    playerctl wireplumber pavucontrol
+    playerctl wireplumber pavucontrol obs-studio
     brightnessctl ibus imagemagick libnotify gum glib2 xdg-utils
     gtk3 gtk4 desktop-file-utils
     noto-fonts ttf-nerd-fonts-symbols adwaita-fonts
@@ -31,6 +31,7 @@ AUR_PACKAGES=(
     google-chrome
     getnf
     xdg-terminal-exec
+    obs-vkcapture
 )
 
 install_pacman_packages() {
