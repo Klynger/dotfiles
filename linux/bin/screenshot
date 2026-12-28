@@ -1,0 +1,47 @@
+#!/bin/bash
+
+# Takes a screenshot with hyprshot and sends a notification that can be
+# acted on: clicking it opens the image, its button opens its folder with the
+# file selected.
+#
+# Usage: screenshot <region|window|output>
+
+set -euo pipefail
+
+# Opens the file's folder with the file selected. Thunar gets its own call
+# because the standard one below is answered by whichever file manager owns
+# the bus name, which is not always the default one.
+show_in_folder() {
+    local file=$1 dir name
+    dir=$(dirname "$file")
+    name=$(basename "$file")
+
+    if [[ "$(xdg-mime query default inode/directory)" == thunar.desktop ]]; then
+        gdbus call --session --dest org.xfce.FileManager \
+            --object-path /org/xfce/FileManager \
+            --method org.xfce.FileManager.DisplayFolderAndSelect \
+            "file://$dir" "$name" "" "" >/dev/null && return
+    fi
+
+    gdbus call --session --dest org.freedesktop.FileManager1 \
+        --object-path /org/freedesktop/FileManager1 \
+        --method org.freedesktop.FileManager1.ShowItems \
+        "['file://$file']" "" >/dev/null || xdg-open "$dir"
+}
+
+# hyprshot hands the saved file back to this script
+if [[ -f "${1:-}" ]]; then
+    file=$1
+
+    action=$(notify-send "Screenshot saved" "Copied to the clipboard" \
+        --app-name Screenshot --icon "$file" \
+        --action default=Open --action folder="Open folder" --wait) || true
+
+    case "$action" in
+    default) xdg-open "$file" ;;
+    folder) show_in_folder "$file" ;;
+    esac
+    exit 0
+fi
+
+exec hyprshot --mode "${1:-region}" --silent -- "$0"

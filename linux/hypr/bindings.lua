@@ -43,9 +43,9 @@ for i = 1, 10 do
 end
 
 -- Screenshot
-hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region"), { description = "Screenshot region" })
-hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m window"), { description = "Screenshot window" })
-hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m output"), { description = "Screenshot monitor" })
+hl.bind("PRINT", hl.dsp.exec_cmd("screenshot region"), { description = "Screenshot region" })
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("screenshot window"), { description = "Screenshot window" })
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("screenshot output"), { description = "Screenshot monitor" })
 
 -- Scratchpad
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"), { description = "Toggle scratchpad" })
