@@ -1,28 +1,26 @@
 ---
 name: update-repos
-description: Bring every repo in the Spoke workspace up to date. Switches clean checkouts to their default branch, pulls, removes merged worktrees and stale local branches, then runs `make sync`. Use when asked to update, refresh or clean up the workspace repos.
+description: Bring a git repo, or every repo in a folder, up to date. Switches clean merged checkouts to their default branch, fast-forwards them, and removes merged worktrees and stale local branches. Use when asked to update, refresh or clean up local repos. When the current workspace has its own skill for this, use that one instead.
+argument-hint: "[directory] [--dry-run]"
 user-invocable: true
 ---
 
-Bring the Spoke workspace up to date in one pass, without touching work in progress. Run from the workspace root (the directory holding `.spoke-workspace/`, normally `~/spoke`).
+Bring local git checkouts up to date in one pass, without touching work in progress.
+
+The target is the directory the user names, or the current one. When it is a repo, only that repo is updated. Otherwise every repo directly inside it is, hidden folders included. When the target is neither, ask which directory to use.
 
 ## Workflow
 
-1. **Switch clean checkouts to their default branch**: `make main`. A checkout with uncommitted changes, or on a branch that is not fully merged, stays where it is; note those repos for the summary.
-2. **Pull**: `make pull`. Fast-forwards every repo that is safe to update. Never rebase, merge or stash on the user's behalf to get a pull through; report the repo instead.
-3. **Remove merged worktrees**: run the workspace's own tool, which deletes only worktrees whose branch is merged into the default branch and that carry no dirty files, stashes or open PR:
+Each script takes the target directory, and `--dry-run` to print what it would do without changing any checkout, worktree or branch. Do a dry run of all three first when the user wants to see the plan.
 
-   ```bash
-   bash .claude/skills/spoke-workspace-worktree-cleanup/scripts/worktree-gc.sh clean
-   ```
-
-   Never remove the worktree the current session runs in.
-4. **Delete stale local branches**: `bash [skill-root]/scripts/prune-branches.sh`. It deletes, in every repo, local branches whose upstream is gone or that are fully merged into the default branch, and only when they hold no commits the remote does not. Pass `--dry-run` first when the user wants to see the list. Branches with unpushed commits, the current branch, and branches checked out in a worktree are left alone and listed.
-5. **Sync the workspace**: `make sync`. Regenerates agent surfaces and validates the workspace; if it reports pending agentic update tasks, tell the user rather than running them here.
-6. **Summarize** in a short table: per repo, the branch it is on and its head after the pull, worktrees removed, branches deleted, and anything skipped with the reason (dirty tree, unmerged branch, pull not fast-forwardable).
+1. **Update checkouts**: `bash [skill-root]/scripts/update-checkouts.sh <directory>`. Switches a clean checkout on a merged branch to the default branch, then fast-forwards it. A dirty tree, a detached HEAD, an unmerged branch or a diverged default branch stays where it is.
+2. **Remove merged worktrees**: `bash [skill-root]/scripts/prune-worktrees.sh <directory>`. Run it from the session's own working directory, since it keeps the worktree it is run from. It also keeps any that is locked, dirty, has no commits of its own, or holds ignored files that cannot be recreated, such as `.env`.
+3. **Delete stale local branches**: `bash [skill-root]/scripts/prune-branches.sh <directory>`. Deletes branches that are merged into the default branch, or whose upstream is gone and whose every commit landed through a squash or rebase. Everything else is kept.
+4. **Summarize** in a short table: per repo, the branch it is on and its head, worktrees removed, branches deleted, and anything skipped with the reason the script printed.
 
 ## Rules
 
-- Read-only by default for anything that is not clearly stale: a dirty tree, a branch with unpushed commits, or a worktree with an open PR is reported, never cleaned.
-- No `--force` deletes and no `git reset`; if a step needs one, stop and ask.
-- If `make main`, `make pull` or `make sync` exits nonzero, show the failing lines and stop before the next step.
+- Anything that is not clearly stale is reported, never cleaned: a dirty tree, a branch with commits that never landed, a worktree a script kept.
+- Never rebase, merge, stash, reset or force a delete to get past a skipped repo. If a step needs one, stop and ask.
+- Squash merges are recognized through `gh`. Without it, or in a repo that is not on GitHub, more branches are kept, so say so in the summary.
+- These scripts only handle git. Installing dependencies or running a project's own sync step is up to the user.
