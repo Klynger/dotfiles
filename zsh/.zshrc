@@ -2,9 +2,7 @@
 # in ~/.zshrc.local, the prompt config in ~/.p10k.zsh (p10k configure), both
 # untracked.
 
-# Powerlevel10k instant prompt. Keep it near the top; quiet mode tolerates
-# the fastfetch output at the end of this file.
-typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+# Powerlevel10k instant prompt. Keep it near the top.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
@@ -29,6 +27,9 @@ source "$BREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme"
 source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# Quiet mode tolerates the fastfetch output at the end of this file. Set
+# after ~/.p10k.zsh, which p10k configure writes with its own value.
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
 # History
 HISTFILE="$HOME/.zsh_history"
